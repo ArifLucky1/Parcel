@@ -27,7 +27,7 @@ const Payment = () => {
   const [shippingDetails, setShippingDetails] = useState({
     fullName: "",
     state: "Delhi",
-    Phone: "",
+    phone: "",
     address: "",
     city: "",
     zipCode: "",
@@ -113,13 +113,13 @@ const Payment = () => {
 
                 <div
                   className={`w-12 h-0 ${orderStep >= 2 ? "bg-primary" : "bg-border"}`}
-                >
+                />
                   {/* STEP 2 */}
                   <div
-                    className={`flex items-center space-x-2 ${orderStep >= 1 ? "text-primary" : "text-muted-foreground"}`}
+                    className={`flex items-center space-x-2 ${orderStep >= 2 ? "text-primary" : "text-muted-foreground"}`}
                   >
                     <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center ${orderStep >= 1 ? "gradient-primary text-primary-foreground" : "bg-secondary"}`}
+                      className={`w-8 h-8 rounded-full flex items-center justify-center ${orderStep >= 2 ? "gradient-primary text-primary-foreground" : "bg-secondary"}`}
                     >
                       2
                     </div>
@@ -374,7 +374,7 @@ const Payment = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                
               </div>
             </div>
           </div>

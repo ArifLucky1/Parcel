@@ -58,16 +58,16 @@ const orderSlice = createSlice({
         state.fetchingOrders = false;
       })
 
-      .addCase(palceOrders.pending, (state) => {
+      .addCase(placeOrder.pending, (state) => {
         state.placingOrder = true;
       })
-      .addCase(palceOrders.fulfilled, (state) => {
+      .addCase(placeOrder.fulfilled, (state, action) => {
         state.placingOrder = false;
         state.finalPrice = action.payload.total_price;
         state.paymentIntent = action.payload.paymentIntent;
         state.orderStep = 2;
       })
-      .addCase(palceOrders.rejected, (state) => {
+      .addCase(placeOrder.rejected, (state) => {
         state.placingOrder = false;
       });
   },
