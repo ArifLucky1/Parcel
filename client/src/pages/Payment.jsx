@@ -114,267 +114,258 @@ const Payment = () => {
                 <div
                   className={`w-12 h-0 ${orderStep >= 2 ? "bg-primary" : "bg-border"}`}
                 />
-                  {/* STEP 2 */}
+
+                {/* STEP 2 */}
+                <div
+                  className={`flex items-center space-x-2 ${orderStep >= 2 ? "text-primary" : "text-muted-foreground"}`}
+                >
                   <div
-                    className={`flex items-center space-x-2 ${orderStep >= 2 ? "text-primary" : "text-muted-foreground"}`}
+                    className={`w-8 h-8 rounded-full flex items-center justify-center ${orderStep >= 2 ? "gradient-primary text-primary-foreground" : "bg-secondary"}`}
                   >
-                    <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center ${orderStep >= 2 ? "gradient-primary text-primary-foreground" : "bg-secondary"}`}
-                    >
-                      2
-                    </div>
-                    <span className="font-medium">Payment</span>
+                    2
                   </div>
+                  <span className="font-medium">Payment</span>
+                </div>
+              </div>
+            </div>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    {/* FROM SECTION */}
-                    <div className="lg:col-span-2">
-                      {orderStep === 1 ? (
-                        // STEP - 1: USER DETAILS
-                        <form
-                          onSubmit={handlePlaceOrder}
-                          className="glass-panel"
-                        >
-                          <h2 className="text-xl font-semibold text-foreground mb-6">
-                            Shipping Information
-                          </h2>
-                          <div className="mb-6">
-                            <div>
-                              <label className="block text-sm font-medium text-foreground mb-2">
-                                Full Name *
-                              </label>
-                              <input
-                                type="text"
-                                required
-                                value={shippingDetails.fullName}
-                                onChange={(e) => {
-                                  setShippingDetails({
-                                    ...shippingDetails,
-                                    fullName: e.target.value,
-                                  });
-                                }}
-                                className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
-                              />
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                            <div>
-                              <label className="block text-sm font-medium text-foreground mb-2">
-                                State *
-                              </label>
-                              <select
-                                value={shippingDetails.state}
-                                onChange={(e) => {
-                                  setShippingDetails({
-                                    ...shippingDetails,
-                                    state: e.target.value,
-                                  });
-                                }}
-                                className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
-                              >
-                                <option value="Delhi">Delhi</option>
-                                <option value="Uttar Pradesh">
-                                  Uttar Pradesh (U.P)
-                                </option>
-                                <option value="Madhya Pradesh">
-                                  Madhya Pradesh (M.P)
-                                </option>
-                                <option value="Rajasthan">Rajasthan</option>
-                                <option value="Odisha">Odisha</option>
-                                <option value="Tamil Nadu">Tamil Nadu</option>
-                                <option value="Karnataka">Karnataka</option>
-                                <option value="Kerala">Kerala</option>
-                                <option value="Maharastra">Maharastra</option>
-                                <option value="Gujrat">Gujrat</option>
-                                <option value="Punjab">Punjab</option>
-                                <option value="Himachal Pradesh">
-                                  Himachal Pradesh (H.P)
-                                </option>
-                                <option value="Uttrakhand">Uttrakhand</option>
-                                <option value="Haryana">Haryana</option>
-                                <option value="West Bengal">
-                                  West Bengal (W.B)
-                                </option>
-                              </select>
-                            </div>
-
-                            <div>
-                              <label className="block text-sm font-medium text-foreground mb-2">
-                                Phone *
-                              </label>
-                              <input
-                                type="tel"
-                                required
-                                value={shippingDetails.phone}
-                                onChange={(e) => {
-                                  setShippingDetails({
-                                    ...shippingDetails,
-                                    phone: e.target.value,
-                                  });
-                                }}
-                                className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
-                              />
-                            </div>
-                          </div>
-
-                          <div className="mb-4">
-                            <div>
-                              <label className="block text-sm font-medium text-foreground mb-2">
-                                Address *
-                              </label>
-                              <input
-                                type="text"
-                                required
-                                value={shippingDetails.address}
-                                onChange={(e) => {
-                                  setShippingDetails({
-                                    ...shippingDetails,
-                                    address: e.target.value,
-                                  });
-                                }}
-                                className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
-                              />
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                            <div>
-                              <label className="block text-sm font-medium text-foreground mb-2">
-                                City *
-                              </label>
-                              <input
-                                type="text"
-                                required
-                                value={shippingDetails.city}
-                                onChange={(e) => {
-                                  setShippingDetails({
-                                    ...shippingDetails,
-                                    city: e.target.value,
-                                  });
-                                }}
-                                className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
-                              />
-                            </div>
-
-                            <div>
-                              <label className="block text-sm font-medium text-foreground mb-2">
-                                Zip Code *
-                              </label>
-                              <input
-                                type="text"
-                                required
-                                value={shippingDetails.zipCode}
-                                onChange={(e) => {
-                                  setShippingDetails({
-                                    ...shippingDetails,
-                                    zipCode: e.target.value,
-                                  });
-                                }}
-                                className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
-                              />
-                            </div>
-                            <div>
-                              <label className="block text-sm font-medium text-foreground mb-2">
-                                Country *
-                              </label>
-                              <select
-                                value={shippingDetails.country}
-                                onChange={(e) => {
-                                  setShippingDetails({
-                                    ...shippingDetails,
-                                    country: e.target.value,
-                                  });
-                                }}
-                                className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
-                              >
-                                <option value="India">India</option>
-                              </select>
-                            </div>
-                          </div>
-
-                          <button
-                            type="submit"
-                            className="w-full py-3 gradient-primary text-primary-foreground rounded-lg hover:glow-on-hover animate-smooth font-semibold"
-                          >
-                            Continue to Payment
-                          </button>
-                        </form>
-                      ) : (
-                        <>
-                          <Elements stripe={stripePromise}>
-                            <PaymentForm />
-                          </Elements>
-                        </>
-                      )}
-                    </div>
-
-                    {/* ORDER SUMMARY */}
-                    <div className="lg:col-span-1">
-                      <div className="glass-panel sticky top-24">
-                        <h2 className="text-xl font-semibold text-foreground">
-                          Order Summary
-                        </h2>
-
-                        <div className="space-y-4 mb-6">
-                          {cart.map((item) => {
-                            <div
-                              key={item.product.id}
-                              className="flex items-center space-x-3"
-                            >
-                              <img
-                                src={item.product.images[0].url}
-                                alt={item.product.name}
-                                className="w-12 h-12 object-cover rounded"
-                              />
-                              <div className="flex-1 min-w-0">
-                                <p className="text-sm font-medium text-foreground truncate">
-                                  {item.product.name}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                  Qty: {item.quantity}
-                                </p>
-                              </div>
-                              <p className="text-sm font-semibold">
-                                ₹{Number(item.product.price) * item.quantity}
-                              </p>
-                            </div>;
-                          })}
-                        </div>
-
-                        <div className="space-y-2 border-t border-[hsla(var(--glass-border))] pt-4">
-                          <div className="flex justify-between">
-                            <span className="text-muted-foreground">
-                              Subtotal
-                            </span>
-                            <span>₹{total.toFixed(2)}</span>
-                          </div>
-
-                          <div className="flex justify-between">
-                            <span className="text-muted-foreground">
-                              Shipping
-                            </span>
-                            <span className="text-green-500">
-                              {totalWithTax >= 50 ? "Free" : "₹2"}
-                            </span>
-                          </div>
-
-                          <div className="flex justify-between">
-                            <span className="text-muted-foreground">Tax</span>
-                            <span>{total * (0.18).toFixed(2)}</span>
-                          </div>
-
-                          <div className="flex justify-between font-semibold text-lg pt-2 border-t border-[hsla(var(--glass-border))]">
-                            <span>Total</span>
-                            <span className="text-primary">
-                              ₹{totalWithTax.toFixed(2)}
-                            </span>
-                          </div>
-                        </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {/* FROM SECTION */}
+              <div className="lg:col-span-2">
+                {orderStep === 1 ? (
+                  // STEP - 1: USER DETAILS
+                  <form onSubmit={handlePlaceOrder} className="glass-panel">
+                    <h2 className="text-xl font-semibold text-foreground mb-6">
+                      Shipping Information
+                    </h2>
+                    <div className="mb-6">
+                      <div>
+                        <label className="block text-sm font-medium text-foreground mb-2">
+                          Full Name *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={shippingDetails.fullName}
+                          onChange={(e) => {
+                            setShippingDetails({
+                              ...shippingDetails,
+                              fullName: e.target.value,
+                            });
+                          }}
+                          className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
+                        />
                       </div>
                     </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <label className="block text-sm font-medium text-foreground mb-2">
+                          State *
+                        </label>
+                        <select
+                          value={shippingDetails.state}
+                          onChange={(e) => {
+                            setShippingDetails({
+                              ...shippingDetails,
+                              state: e.target.value,
+                            });
+                          }}
+                          className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
+                        >
+                          <option value="Delhi">Delhi</option>
+                          <option value="Uttar Pradesh">
+                            Uttar Pradesh (U.P)
+                          </option>
+                          <option value="Madhya Pradesh">
+                            Madhya Pradesh (M.P)
+                          </option>
+                          <option value="Rajasthan">Rajasthan</option>
+                          <option value="Odisha">Odisha</option>
+                          <option value="Tamil Nadu">Tamil Nadu</option>
+                          <option value="Karnataka">Karnataka</option>
+                          <option value="Kerala">Kerala</option>
+                          <option value="Maharastra">Maharastra</option>
+                          <option value="Gujrat">Gujrat</option>
+                          <option value="Punjab">Punjab</option>
+                          <option value="Himachal Pradesh">
+                            Himachal Pradesh (H.P)
+                          </option>
+                          <option value="Uttrakhand">Uttrakhand</option>
+                          <option value="Haryana">Haryana</option>
+                          <option value="West Bengal">West Bengal (W.B)</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-foreground mb-2">
+                          Phone *
+                        </label>
+                        <input
+                          type="tel"
+                          required
+                          value={shippingDetails.phone}
+                          onChange={(e) => {
+                            setShippingDetails({
+                              ...shippingDetails,
+                              phone: e.target.value,
+                            });
+                          }}
+                          className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="mb-4">
+                      <div>
+                        <label className="block text-sm font-medium text-foreground mb-2">
+                          Address *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={shippingDetails.address}
+                          onChange={(e) => {
+                            setShippingDetails({
+                              ...shippingDetails,
+                              address: e.target.value,
+                            });
+                          }}
+                          className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                      <div>
+                        <label className="block text-sm font-medium text-foreground mb-2">
+                          City *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={shippingDetails.city}
+                          onChange={(e) => {
+                            setShippingDetails({
+                              ...shippingDetails,
+                              city: e.target.value,
+                            });
+                          }}
+                          className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-foreground mb-2">
+                          Zip Code *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={shippingDetails.zipCode}
+                          onChange={(e) => {
+                            setShippingDetails({
+                              ...shippingDetails,
+                              zipCode: e.target.value,
+                            });
+                          }}
+                          className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-foreground mb-2">
+                          Country *
+                        </label>
+                        <select
+                          value={shippingDetails.country}
+                          onChange={(e) => {
+                            setShippingDetails({
+                              ...shippingDetails,
+                              country: e.target.value,
+                            });
+                          }}
+                          className="w-full px-4 py-3 bg-secondary border border-border rounded-lg text-foreground"
+                        >
+                          <option value="India">India</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full py-3 gradient-primary text-primary-foreground rounded-lg hover:glow-on-hover animate-smooth font-semibold"
+                    >
+                      Continue to Payment
+                    </button>
+                  </form>
+                ) : (
+                  <>
+                    <Elements stripe={stripePromise}>
+                      <PaymentForm />
+                    </Elements>
+                  </>
+                )}
+              </div>
+
+              {/* ORDER SUMMARY */}
+              <div className="lg:col-span-1">
+                <div className="glass-panel sticky top-24">
+                  <h2 className="text-xl font-semibold text-foreground">
+                    Order Summary
+                  </h2>
+
+                  <div className="space-y-4 mb-6">
+                    {cart.map((item) => {
+                      <div
+                        key={item.product.id}
+                        className="flex items-center space-x-3"
+                      >
+                        <img
+                          src={item.product.images[0].url}
+                          alt={item.product.name}
+                          className="w-12 h-12 object-cover rounded"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium text-foreground truncate">
+                            {item.product.name}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            Qty: {item.quantity}
+                          </p>
+                        </div>
+                        <p className="text-sm font-semibold">
+                          ₹{Number(item.product.price) * item.quantity}
+                        </p>
+                      </div>;
+                    })}
                   </div>
-                
+
+                  <div className="space-y-2 border-t border-[hsla(var(--glass-border))] pt-4">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Subtotal</span>
+                      <span>₹{total.toFixed(2)}</span>
+                    </div>
+
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Shipping</span>
+                      <span className="text-green-500">
+                        {totalWithTax >= 50 ? "Free" : "₹2"}
+                      </span>
+                    </div>
+
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Tax</span>
+                      <span>{total * (0.18).toFixed(2)}</span>
+                    </div>
+
+                    <div className="flex justify-between font-semibold text-lg pt-2 border-t border-[hsla(var(--glass-border))]">
+                      <span>Total</span>
+                      <span className="text-primary">
+                        ₹{totalWithTax.toFixed(2)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
