@@ -155,7 +155,8 @@ const Orders = () => {
                     {/* ORDER ITEMS */}
                     <div className="space-y-4">
                       {order?.order_items.map((item) => {
-                        <div
+                        return (
+                          <div
                           key={item.product_id}
                           className="flex items-center space-x-4 p-4 bg-secondary/50 rounded-lg"
                         >
@@ -177,7 +178,8 @@ const Orders = () => {
                               ₹{item.price}
                             </p>
                           </div>
-                        </div>;
+                        </div>
+                        )
                       })}
                     </div>
 
