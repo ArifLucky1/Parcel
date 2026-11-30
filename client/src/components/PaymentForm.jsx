@@ -2,8 +2,7 @@ import { useState } from "react";
 import {
   CardElement,
   useStripe,
-  useElements,
-  CardElement,
+  useElements
 } from "@stripe/react-stripe-js";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";

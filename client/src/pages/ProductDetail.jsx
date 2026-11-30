@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   Star,
   ShoppingCart,
@@ -8,11 +8,13 @@ import {
   Plus,
   Minus,
   Loader,
+  CircleDollarSign,
 } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import ReviewsContainer from "../components/Products/ReviewsContainer";
 import { fetchProductDetails } from "../store/slices/productSlice";
 import { addToCart } from "../store/slices/cartSlice";
+import { toast } from "react-toastify";
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -26,6 +28,23 @@ const ProductDetail = () => {
   const handleAddToCart = () => {
     dispatch(addToCart({ product, quantity }));
   };
+
+
+  const handleCopyURL = () => {
+    const currentURL = window.location.href;
+    navigator.clipboard.writeText(currentURL).then(() => {
+      toast.success("URL Copied ", currentURL);
+    }).catch((err) => {
+      console.error("Failed to copy:", err)
+    })
+  };
+
+  const navigateTo = useNavigate();
+  const handleBuyNow = () => {
+    dispatch(addToCart({ product, quantity }));
+    navigateTo("/payment")
+  }
+
 
   useEffect(() => {
     dispatch(fetchProductDetails(id));
@@ -184,9 +203,11 @@ const ProductDetail = () => {
                   </button>
                   <button
                     disabled={product.stock === 0}
-                    className="py-3 bg-secondary text-foreground border border-border rounded-lg hover:bg-accent animate-smooth font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center justify-center space-x-2 py-3 gradient-primary text-primary-foreground rounded-lg hover:glow-on-hover animate-smooth font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                    onClick={handleBuyNow}
                   >
-                    Buy Now
+                    <CircleDollarSign className="w-5 h-5"/>
+                    <span>Buy Now</span>
                   </button>
                 </div>
                 <div className="flex items-center space-x-4 mt-4">
@@ -194,7 +215,7 @@ const ProductDetail = () => {
                     <Heart className="w-5 h-5" />
                     <span>Add to Wishlist</span>
                   </button>
-                  <button className="flex items-center space-x-2 text-muted-foreground hover:text-primary animate-smooth">
+                  <button onClick={handleCopyURL} className="flex items-center space-x-2 text-muted-foreground hover:text-primary animate-smooth">
                     <Share2 className="w-5 h-5" />
                     <span>Share</span>
                   </button>
