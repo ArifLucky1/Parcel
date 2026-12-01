@@ -2,6 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { axiosInstance } from "../../lib/axios";
 import { toast } from "react-toastify";
 import { toggleAIModal } from "./popupSlice";
+import { useSelector } from "react-redux";
 
 export const fetchAllProducts = createAsyncThunk(
   "product/fetchAll",
@@ -102,6 +103,8 @@ export const fetchProductWithAI = createAsyncThunk(
   },
 );
 
+const { authUser } = useSelector((state) => state.auth);
+
 const productSlice = createSlice({
   name: "product",
   initialState: {
@@ -149,7 +152,29 @@ const productSlice = createSlice({
       })
       .addCase(postReview.fulfilled, (state, action) => {
         state.isPostingReview = false;
-        state.productReviews = [action.payload, ...state.productReviews];
+        // state.productReviews = [action.payload, ...state.productReviews];
+        const newReview = action.payload;
+        const existingReviewIndex = state.productReviews.findIndex(
+          (rev) => rev.reviewer?.id === newReview.user_id,
+        );
+
+        if (existingReviewIndex !== -1) {
+          state.productReviews[existingReviewIndex].rating = Number(
+            newReview.rating,
+          );
+          state.productReviews[existingReviewIndex].comment = newReview.comment;
+        } else {
+          state.productReviews = [
+            {
+              ...newReview,
+              reviewer: {
+                id: authUser?.id,
+                name: authUser?.name,
+                avatar: authUser?.avatar?.url,
+              },
+            },
+          ];
+        }
       })
       .addCase(postReview.rejected, (state) => {
         state.isPostingReview = false;
