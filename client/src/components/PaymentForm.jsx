@@ -30,12 +30,12 @@ const PaymentForm = () => {
 
     setIsProcessing(true);
 
-    const CardElement = elements.getElement(CardElement);
+    const cardElement = elements.getElement(CardElement);
     const { error, paymentIntent } = await stripe.confirmCardPayment(
       clientSecret,
       {
         payment_method: {
-          card: CardElement,
+          card: cardElement,
         },
       },
     );

@@ -11,7 +11,7 @@ import { toggleAIModal } from "../store/slices/popupSlice";
 
 const Products = () => {
   const { products, totalProducts, loading } = useSelector(
-    (state) => state.product
+    (state) => state.product,
   );
 
   const useQuery = () => {
@@ -38,7 +38,7 @@ const Products = () => {
     dispatch(
       fetchAllProducts({
         category: selectedCategory,
-        price: `₹{priceRange[0]}-₹{priceRange[1]}`,
+        price: `${priceRange[0]}-${priceRange[1]}`,
         search: searchQuery,
         ratings: selectedRating,
         availability: availability,
@@ -179,19 +179,20 @@ const Products = () => {
                       All Categories
                     </button>
                     {categories.map((category) => {
-                      return(
-                      <button
-                        key={category.id}
-                        onClick={() => setSelectedCategory(category.name)}
-                        className={`w-full p-2 text-left rounded ${
-                          selectedCategory === category.name
-                            ? "bg-primary/20"
-                            : "hover:bg-secondary"
-                        }`}
-                      >
-                        {category.name}
-                      </button>)
-})}
+                      return (
+                        <button
+                          key={category.id}
+                          onClick={() => setSelectedCategory(category.name)}
+                          className={`w-full p-2 text-left rounded ${
+                            selectedCategory === category.name
+                              ? "bg-primary/20"
+                              : "hover:bg-secondary"
+                          }`}
+                        >
+                          {category.name}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -248,15 +249,13 @@ const Products = () => {
               )}
 
               {/* NO RESULTS */}
-              {
-                products.length === 0 && (
-                  <div className="text-center py-12">
-                    <p className="text-muted-foreground text-lg">
-                      No products found matching your filter.
-                    </p>
-                  </div>
-                )
-              }
+              {products.length === 0 && (
+                <div className="text-center py-12">
+                  <p className="text-muted-foreground text-lg">
+                    No products found matching your filter.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>

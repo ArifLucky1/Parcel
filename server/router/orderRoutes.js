@@ -15,4 +15,4 @@ router.delete("/admin/delete/:orderId", isAuthenticated, authorizedRoles("Admin"
 
 
 
-export default router;
+export default router
