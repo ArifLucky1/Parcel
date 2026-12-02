@@ -155,12 +155,12 @@ const productSlice = createSlice({
         // state.productReviews = [action.payload, ...state.productReviews];
         const newReview = action.payload;
         const existingReviewIndex = state.productReviews.findIndex(
-          (rev) => rev.reviewer?.id === newReview.user_id,
+          (rev) => rev.reviewer?.id === newReview.user_id
         );
 
         if (existingReviewIndex !== -1) {
           state.productReviews[existingReviewIndex].rating = Number(
-            newReview.rating,
+            newReview.rating
           );
           state.productReviews[existingReviewIndex].comment = newReview.comment;
         } else {

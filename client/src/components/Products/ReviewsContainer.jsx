@@ -83,7 +83,7 @@ const ReviewsContainer = ({ product, productReviews }) => {
                           return (
                             <Star
                               key={i}
-                              className={`w-4 h-4 ${i < Math.floor(product.ratings) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
+                              className={`w-4 h-4 ${i < Math.floor(review.ratings) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
                             />
                           );
                         })}
