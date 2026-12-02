@@ -53,13 +53,15 @@ export const fetchProductDetails = createAsyncThunk(
 export const postReview = createAsyncThunk(
   "product/post-new/review",
   async ({ productId, review }, thunkAPI) => {
+    const state = thunkAPI.getState();
+    const authUser = state.auth.authUser;
     try {
       const res = await axiosInstance.put(
         `/product/post-new/review/${productId}`,
         review,
       );
       toast.success(res.data.message);
-      return res.data.review;
+      return {review: res.data.review, authUser}
     } catch (error) {
       toast.error(error.response.data.message || "Failed to post review");
       return thunkAPI.rejectWithValue(
@@ -103,7 +105,7 @@ export const fetchProductWithAI = createAsyncThunk(
   },
 );
 
-const { authUser } = useSelector((state) => state.auth);
+// const { authUser } = useSelector((state) => state.auth);
 
 const productSlice = createSlice({
   name: "product",
@@ -153,7 +155,8 @@ const productSlice = createSlice({
       .addCase(postReview.fulfilled, (state, action) => {
         state.isPostingReview = false;
         // state.productReviews = [action.payload, ...state.productReviews];
-        const newReview = action.payload;
+        const newReview = action.payload.review;
+        const authUser = action.payload.authUser;
         const existingReviewIndex = state.productReviews.findIndex(
           (rev) => rev.reviewer?.id === newReview.user_id
         );
@@ -173,6 +176,7 @@ const productSlice = createSlice({
                 avatar: authUser?.avatar?.url,
               },
             },
+            ...state.productReviews
           ];
         }
       })
