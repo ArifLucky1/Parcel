@@ -65,7 +65,22 @@ const authSlice = createSlice({
     
     forgotPasswordFailed(state){
         state.loading = false;
-    }
+    },
+
+
+    resetPasswordRequest(state){
+        state.loading = true;
+    },
+
+    resetPasswordSuccess(state){
+        state.loading = false;
+        state.isAuthenticated = true;
+        state.user = action.payload;
+    },
+    
+    resetPasswordFailed(state){
+        state.loading = false;
+    },
   },
 });
 
