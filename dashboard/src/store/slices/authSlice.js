@@ -20,6 +20,23 @@ const authSlice = createSlice({
     
     loginFailed(state){
         state.loading = false;
+    },
+
+
+    getUserRequest(state){
+        state.loading = true;
+    },
+
+    getUserSuccess(state){
+        state.loading = false;
+        state.user = action.payload;
+        state.isAuthenticated = true;
+    },
+    
+    getUserFailed(state){
+        state.loading = false;
+        state.user = null;
+        state.isAuthenticated = false;
     }
   },
 });
