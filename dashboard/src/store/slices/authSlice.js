@@ -37,6 +37,21 @@ const authSlice = createSlice({
         state.loading = false;
         state.user = null;
         state.isAuthenticated = false;
+    },
+
+
+    logoutRequest(state){
+        state.loading = true;
+    },
+
+    logoutSuccess(state){
+        state.loading = false;
+        state.user = null;
+        state.isAuthenticated = false;
+    },
+    
+    logoutFailed(state){
+        state.loading = false;
     }
   },
 });
