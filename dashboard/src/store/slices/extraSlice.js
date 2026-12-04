@@ -10,11 +10,25 @@ const extraSlice = createSlice({
     isUpdateProductModalOpened: false,
   },
   reducers: {
-    toggleComponent: (state, action) => {},
-    toggleNavbar: (state, action) => {},
-    toggleCreateProductModal: (state, action) => {},
-    toggleViewProductModal: (state, action) => {},
-    toggleUpdateProductModal: (state, action) => {}
+    toggleComponent: (state, action) => {
+        state.openedComponent = action.payload;
+    },
+
+    toggleNavbar: (state) => {
+        state.isNavbarOpened = !state.isNavbarOpened;
+    },
+
+    toggleCreateProductModal: (state) => {
+        state.isCreateProductModalOpened = !state.isCreateProductModalOpened;
+    },
+
+    toggleViewProductModal: (state) => {
+        state.isViewProductModalOpened = !state.isViewProductModalOpened
+    },
+
+    toggleUpdateProductModal: (state) => {
+        state.isUpdateProductModalOpened = !state.isUpdateProductModalOpened; 
+    }
   },
 });
 
