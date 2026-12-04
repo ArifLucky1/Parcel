@@ -87,7 +87,7 @@ const authSlice = createSlice({
         state.loading = true;
     },
 
-    updateProfileSuccess(state){
+    updateProfileSuccess(state, action){
         state.loading = false;
         state.user = action.payload;
     },
@@ -95,7 +95,38 @@ const authSlice = createSlice({
     updateProfileFailed(state){
         state.loading = false;
     },
+
+
+    updatePasswordRequest(state){
+        state.loading = true;
+    },
+
+    updatePasswordSuccess(state){
+        state.loading = false;
+    },
+    
+    updatePasswordFailed(state){
+        state.loading = false;
+    },
+
+
+    resetAuthSlice(state){
+        state.loading = false;
+        state.user = state.user;
+        state.isAuthenticated = state.isAuthenticated;
+    }
   },
 });
+
+
+export const login = (data) => async (dispatch) => {};
+
+export const login = (data) => async (dispatch) => {};
+
+export const login = (data) => async (dispatch) => {};
+
+export const login = (data) => async (dispatch) => {};
+
+export const login = (data) => async (dispatch) => {};
 
 export default authSlice.reducer;
