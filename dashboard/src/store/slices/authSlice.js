@@ -52,6 +52,19 @@ const authSlice = createSlice({
     
     logoutFailed(state){
         state.loading = false;
+    },
+
+
+    forgotPasswordRequest(state){
+        state.loading = true;
+    },
+
+    forgotPasswordSuccess(state){
+        state.loading = false;
+    },
+    
+    forgotPasswordFailed(state){
+        state.loading = false;
     }
   },
 });
