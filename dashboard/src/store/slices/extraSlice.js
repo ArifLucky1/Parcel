@@ -27,11 +27,11 @@ const extraSlice = createSlice({
     },
 
     toggleUpdateProductModal: (state) => {
-        state.isUpdateProductModalOpened = !state.isUpdateProductModalOpened; 
+        state.isUpdateProductModalOpened = !state.isUpdateProductModalOpened;
     }
   },
 });
 
-export const {} = extraSlice.actions;
+export const {toggleComponent, toggleCreateProductModal, toggleNavbar, toggleViewProductModal, toggleUpdateProductModal} = extraSlice.actions;
 
 export default extraSlice.reducer;
