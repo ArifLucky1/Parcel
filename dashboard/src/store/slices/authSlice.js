@@ -12,7 +12,7 @@ const authSlice = createSlice({
         state.loading = true;
     },
 
-    loginSuccess(state){
+    loginSuccess(state, action){
         state.loading = false;
         state.user = action.payload;
         state.isAuthenticated = true;
@@ -27,7 +27,7 @@ const authSlice = createSlice({
         state.loading = true;
     },
 
-    getUserSuccess(state){
+    getUserSuccess(state, action){
         state.loading = false;
         state.user = action.payload;
         state.isAuthenticated = true;
@@ -72,13 +72,27 @@ const authSlice = createSlice({
         state.loading = true;
     },
 
-    resetPasswordSuccess(state){
+    resetPasswordSuccess(state, action){
         state.loading = false;
         state.isAuthenticated = true;
         state.user = action.payload;
     },
     
     resetPasswordFailed(state){
+        state.loading = false;
+    },
+
+
+    updateProfileRequest(state){
+        state.loading = true;
+    },
+
+    updateProfileSuccess(state){
+        state.loading = false;
+        state.user = action.payload;
+    },
+    
+    updateProfileFailed(state){
         state.loading = false;
     },
   },
