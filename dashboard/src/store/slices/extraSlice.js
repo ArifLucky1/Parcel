@@ -9,7 +9,13 @@ const extraSlice = createSlice({
     isCreateProductModalOpened: false,
     isUpdateProductModalOpened: false,
   },
-  reducers: {},
+  reducers: {
+    toggleComponent: (state, action) => {},
+    toggleNavbar: (state, action) => {},
+    toggleCreateProductModal: (state, action) => {},
+    toggleViewProductModal: (state, action) => {},
+    toggleUpdateProductModal: (state, action) => {}
+  },
 });
 
 export const {} = extraSlice.actions;
