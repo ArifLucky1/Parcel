@@ -121,9 +121,9 @@ const authSlice = createSlice({
 
 export const login = (data) => async (dispatch) => {};
 
-export const login = (data) => async (dispatch) => {};
+export const getUser = (data) => async (dispatch) => {};
 
-export const login = (data) => async (dispatch) => {};
+export const logout = (data) => async (dispatch) => {};
 
 export const login = (data) => async (dispatch) => {};
 
