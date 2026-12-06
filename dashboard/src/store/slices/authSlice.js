@@ -139,7 +139,16 @@ export const login = (data) => async (dispatch) => {
     }
 };
 
-export const getUser = (data) => async (dispatch) => {};
+export const getUser = (data) => async (dispatch) => {
+    dispatch(authSlice.actions.loginRequest());
+    try {
+        await axiosInstance.get("/auth/me").then(res => {
+            dispatch(authSlice.actions.getUserSuccess(res.data.user));
+        });
+    } catch (error) {
+        dispatch(authSlice.actions.getUserFailed());
+    }
+};
 
 export const logout = (data) => async (dispatch) => {};
 
