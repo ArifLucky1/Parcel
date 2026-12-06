@@ -122,7 +122,12 @@ const authSlice = createSlice({
 
 export const login = (data) => async (dispatch) => {
     dispatch(authSlice.actions.loginRequest());
-    await axios.post("");
+    await axios.post("http://localhost:4000/api/v1/auth/login", data, {
+        withCredentials: true,
+        headers: {
+            "Content-Type": "application/json"
+        }
+    });
 };
 
 export const getUser = (data) => async (dispatch) => {};
