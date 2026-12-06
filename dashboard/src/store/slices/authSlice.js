@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+import axios from "axios";
 
 const authSlice = createSlice({
   name: "auth",
@@ -119,7 +120,10 @@ const authSlice = createSlice({
 });
 
 
-export const login = (data) => async (dispatch) => {};
+export const login = (data) => async (dispatch) => {
+    dispatch(authSlice.actions.loginRequest());
+    await axios.post("");
+};
 
 export const getUser = (data) => async (dispatch) => {};
 
