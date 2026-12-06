@@ -129,18 +129,14 @@ export const login = (data) => async (dispatch) => {
                 dispatch(authSlice.actions.loginSuccess(res.data.user));
                 toast.success(res.data.message);
             } else {
-                dispatch(authSlice.actions.loginFailed())
+                dispatch(authSlice.actions.loginFailed());
+                toast.error(res.data.message);
             }
-        })
+        });
     } catch (error) {
-        
+        dispatch(authSlice.actions.loginFailed());
+        toast.error(error.response.data.message || "Login failed.");
     }
-    await axios.post("http://localhost:4000/api/v1/auth/login", data, {
-        withCredentials: true,
-        headers: {
-            "Content-Type": "application/json"
-        }
-    });
 };
 
 export const getUser = (data) => async (dispatch) => {};
