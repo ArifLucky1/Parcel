@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
+import { toast } from "react-toastify";
 
 const authSlice = createSlice({
   name: "auth",
@@ -122,6 +123,18 @@ const authSlice = createSlice({
 
 export const login = (data) => async (dispatch) => {
     dispatch(authSlice.actions.loginRequest());
+    try {
+        await axiosInstance.post("/auth/login", data).then((res) => {
+            if (res.data.user.role === "Admin") {
+                dispatch(authSlice.actions.loginSuccess(res.data.user));
+                toast.success(res.data.message);
+            } else {
+                dispatch(authSlice.actions.loginFailed())
+            }
+        })
+    } catch (error) {
+        
+    }
     await axios.post("http://localhost:4000/api/v1/auth/login", data, {
         withCredentials: true,
         headers: {
